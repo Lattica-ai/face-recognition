@@ -1,18 +1,18 @@
 {
   "Timing": {
-    "Test dataset generation": "0.379s",
-    "Key Generation": "64.7909s",
-    "Encrypted model preprocessing": "0.0071s",
-    "Input generation": "0.1651s",
-    "Input preprocessing": "2.5177s",
-    "Input encryption": "1.1872s",
-    "Encrypted computation": "1.155s",
-    "Result decryption": "1.1084s",
-    "Result postprocessing": "0.0073s",
-    "Harness: Run quality check": "0.0007s",
-    "Offline setup total": "65.177s",
-    "Online evaluation total": "6.1415s",
-    "Total": "71.3185s"
+    "Test dataset generation": "0.3872s",
+    "Key Generation": "24.7278s",
+    "Encrypted model preprocessing": "0.0073s",
+    "Input generation": "0.1647s",
+    "Input preprocessing": "2.6434s",
+    "Input encryption": "1.2919s",
+    "Encrypted computation": "1.2334s",
+    "Result decryption": "1.2121s",
+    "Result postprocessing": "0.0072s",
+    "Harness: Run quality check": "0.0008s",
+    "Offline setup total": "25.1223s",
+    "Online evaluation total": "6.5534s",
+    "Total": "31.6757s"
   },
   "Bandwidth": {
     "Public and evaluation keys": "4.4G",
@@ -22,13 +22,13 @@
   },
   "Quality": {
     "Encrypted model quality": {
-      "score": 0.50397,
+      "score": 0.504328,
       "label": 1
     }
   },
   "Server Reported": {
-    "Encrypted computation": "0.1543s",
-    "Backend overhead": "0.0517s",
-    "Upload time": "0.051s"
+    "Encrypted computation": "0.1503s",
+    "Backend overhead": "0.0637s",
+    "Upload time": "0.045s"
   }
 }
