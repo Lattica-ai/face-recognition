@@ -13,7 +13,7 @@ from lattica_query.transport.settings import ClientInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "harness"))
-from params import SINGLE, InstanceParams  # noqa: E402
+from params import InstanceParams  # noqa: E402
 
 # The public model the remote worker runs: CryptoFace on 64x64 faces, one pair per query
 MODEL_ID = "CryptoFace64"
@@ -28,21 +28,27 @@ class LocalFilePaths:
     def __init__(self, params: InstanceParams) -> None:
         io_dir = params.iodir()
 
+        self.NUM_PAIRS          = params.get_batch_size()
         self.TEST_PAIRS_PATH    = params.get_test_input_file()
         self.PUBLIC_KEYS_DIR    = io_dir / "public_keys"          # a copy of the evaluation key the worker gets
-        self.PREPROCESSED_PATH  = params.io_intermediate_dir() / "pair.pt"
-        self.CT_UPLOAD_PATH     = io_dir / "ciphertexts_upload" / "pair.bin"
-        self.CT_DOWNLOAD_PATH   = io_dir / "ciphertexts_download" / "score.bin"
+        self.PREPROCESSED_PATH  = params.io_intermediate_dir() / "pairs.pt"
+        self.CT_UPLOAD_DIR      = io_dir / "ciphertexts_upload"
+        self.CT_DOWNLOAD_DIR    = io_dir / "ciphertexts_download"
+        self.SCORES_PATH        = params.io_intermediate_dir() / "scores.pt"
         self.SERVER_REPORT_PATH = io_dir / "server_reported.json"
         self.PREDICTIONS_PATH   = params.get_encrypted_model_predictions_file()
+
+    # Each pair is one query, so each pair has its own encrypted query and result
+    def ct_upload_path(self, pair: int) -> Path:
+        return self.CT_UPLOAD_DIR / f"pair-{pair:04d}.bin"
+
+    def ct_download_path(self, pair: int) -> Path:
+        return self.CT_DOWNLOAD_DIR / f"score-{pair:04d}.bin"
 
 
 def init(argv: list[str]) -> LocalFilePaths:
     """The files of the instance a stage was started for."""
-    size = int(argv[1])
-    if size != SINGLE:
-        raise ValueError(f"The submission serves only SIZE={SINGLE} (a single pair).")
-    return LocalFilePaths(InstanceParams(size, rootdir=REPO_ROOT))
+    return LocalFilePaths(InstanceParams(int(argv[1]), rootdir=REPO_ROOT))
 
 
 def write_bytes(path: Path, data: bytes) -> None:
@@ -80,13 +86,12 @@ def get_lattica_client(new_token: bool = False) -> QueryClient:
     return QueryClient(QueryToken(token))
 
 
-def server_timing_report(client: QueryClient) -> dict:
+def server_timing(client: QueryClient) -> dict:
     """The server's timing of the client's last query, in seconds. The backend reports
     logic > upload > worker > compute, each including the next; the client returns each one's own share."""
     components = client.query.last_server_timing
-    report = {
+    return {
         "Encrypted computation": components.get("compute", 0),   # the homomorphic pipeline on the GPU
         "Backend overhead": components.get("worker", 0) + components.get("logic", 0),
         "Upload time": components.get("upload", 0),               # the query to the worker and the result back
     }
-    return {step: round(seconds, 4) for step, seconds in report.items()}
