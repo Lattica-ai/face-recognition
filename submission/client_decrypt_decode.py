@@ -1,7 +1,6 @@
-"""Stage 8: decrypt each pair's similarity score, in the pairs' order."""
+"""Stage 8: decrypt each pair's similarity score and write the scores as the harness's predictions, one line per
+pair in the pairs' order."""
 import sys
-
-import torch
 
 import submission_utils
 
@@ -12,5 +11,4 @@ with submission_utils.get_lattica_client() as client:
     scores = [client.query.decrypt(paths.ct_download_path(pair).read_bytes(), key=key).item()
               for pair in range(paths.NUM_PAIRS)]
 
-paths.SCORES_PATH.parent.mkdir(parents=True, exist_ok=True)
-torch.save(torch.tensor(scores, dtype=torch.float64), paths.SCORES_PATH)
+paths.PREDICTIONS_PATH.write_text("".join(f"{score:.6f}\n" for score in scores))

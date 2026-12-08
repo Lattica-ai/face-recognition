@@ -61,8 +61,8 @@ secure.
 | 5 | `client_preprocess_input` | Detects and aligns each pair's two faces (InsightFace Buffalo-L, one 640x640 pass, 5-point alignment to 112x112, resized to 64x64) and lays them out as the model's input. |
 | 6 | `client_encode_encrypt_input` | Encrypts each pair as one query of four ciphertexts. |
 | 7 | `server_encrypted_compute` | Sends the queries to the worker one after another. The worker computes each encrypted score. Saves the worker's timing, summed over the queries. |
-| 8 | `client_decrypt_decode` | Decrypts the scores in the pairs' order. |
-| 9 | `client_postprocess` | Writes the scores to the harness's predictions file, one line per pair. |
+| 8 | `client_decrypt_decode` | Decrypts the scores and writes them to the harness's predictions file, one line per pair in the pairs' order. |
+| 9 | `client_postprocess` | Nothing. |
 
 The secret key never leaves the client: the worker gets the evaluation key, the encrypted queries and nothing
 else. For each pair the worker returns one ciphertext, and the similarity score is the only value the client

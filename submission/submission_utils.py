@@ -34,7 +34,6 @@ class LocalFilePaths:
         self.PREPROCESSED_PATH  = params.io_intermediate_dir() / "pairs.pt"
         self.CT_UPLOAD_DIR      = io_dir / "ciphertexts_upload"
         self.CT_DOWNLOAD_DIR    = io_dir / "ciphertexts_download"
-        self.SCORES_PATH        = params.io_intermediate_dir() / "scores.pt"
         self.SERVER_REPORT_PATH = io_dir / "server_reported.json"
         self.PREDICTIONS_PATH   = params.get_encrypted_model_predictions_file()
 
