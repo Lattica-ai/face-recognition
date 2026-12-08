@@ -133,8 +133,8 @@ These are the single pair's numbers.
 * Evaluation key: 4.4 GB
 * Encrypted query: 12.0 MB
 * Encrypted result: 1.0 MB
-* Total inference time: 1.10 - 1.16 s (**includes network time**, of which 0.19 - 0.21 s on the backend)
-* Compute inference time: 154 ms (**compute time only**)
+* Total inference time: 1.23 - 1.53 s (**includes network time**, of which 0.18 - 0.22 s on the backend)
+* Compute inference time: 150 ms (**compute time only**)
 
 ### Homomorphic computation time breakdown
 
@@ -154,16 +154,16 @@ suite's `measurements/single`:
 
 | **Stage** | **Lattica** | **Orion** |
 | --- | --- | --- |
-| **Key Generation** | 64.8 s (10.5 s to generate, the rest mostly the key's upload) | 288.7 s |
+| **Key Generation** | 24.7 s (10.5 s to generate, 11.8 s to upload the evaluation key and preprocess it on the worker) | 288.7 s |
 | **Encrypted model preprocessing** | 0 s (the model is on the worker) | 1449.7 s |
-| **Input encryption** | 1.19 - 1.20 s | 66.1 - 85.5 s |
-| **Encrypted computation** | 0.154 s (1.10 - 1.16 s end-to-end) | 107.9 - 111.2 s (733.8 - 749.9 s end-to-end) |
-| **Result decryption** | 1.11 - 1.12 s | 31.5 - 32.3 s |
+| **Input encryption** | 1.29 - 1.35 s | 66.1 - 85.5 s |
+| **Encrypted computation** | 0.150 s (1.23 - 1.53 s end-to-end) | 107.9 - 111.2 s (733.8 - 749.9 s end-to-end) |
+| **Result decryption** | 1.21 - 1.22 s | 31.5 - 32.3 s |
 | **Public & evaluation keys** | 4.4 G | 28.8 G |
 | **Packed model weights** | 25.9 G (on the worker's GPU) | 114.1 G |
 | **Encrypted input** | 12.0 M | 128.1 M |
 
-* Encrypted computation is approximately **700x faster**, and about **650x faster** end-to-end.
+* Encrypted computation is approximately **730x faster**, and about **600x faster** end-to-end.
 * The keys, the packed model weights and the encrypted input are **6.5x, 4.4x and 10.7x smaller**, respectively.
 
 ---
@@ -190,9 +190,9 @@ Notes on what the harness reports:
   `Backend overhead` the backend's own time around it, and `Upload time` the query's way to the worker and the
   result's way back. Each is summed over the instance's queries. The harness's `Encrypted computation` stage is
   the whole round trip of every query: the queries' upload, the backend and the results' download included.
-* **Key Generation** includes the evaluation key's upload and the worker's preprocessing of it. Of the 64.8 s,
-  about 10.5 s generate the key, 41 s upload its 4.4 GB evaluation key, 8 s are the worker's preprocessing, and
-  the remaining 5 s fetch the model's initialization data and copy the key for the harness.
+* **Key Generation** includes the evaluation key's upload and the worker's preprocessing of it. Of the 24.7 s,
+  about 10.5 s generate the key, 11.8 s upload its 4.4 GB evaluation key and preprocess it on the worker, and the
+  remaining 2.4 s fetch the model's initialization data and copy the key for the harness.
 * **Packed model weights** reads zero, with a harness warning that `io/server_data` does not exist: the model is
   compiled on Lattica's backend and stays on the server. Loaded on the worker's GPU, the packed plaintexts take
   25.9 GiB.
