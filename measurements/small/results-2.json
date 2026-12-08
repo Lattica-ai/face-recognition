@@ -1,0 +1,49 @@
+{
+  "Timing": {
+    "Test dataset generation": "0.3561s",
+    "Key Generation": "56.9398s",
+    "Encrypted model preprocessing": "0.0072s",
+    "Input generation": "0.451s",
+    "Input preprocessing": "12.3251s",
+    "Input encryption": "23.7051s",
+    "Encrypted computation": "33.0274s",
+    "Result decryption": "26.6792s",
+    "Result postprocessing": "0.9018s",
+    "Harness: Run inference for harness plaintext model": "34.2776s",
+    "Harness: Run quality check": "0.0009s",
+    "Offline setup total": "57.3031s",
+    "Online evaluation total": "131.3681s",
+    "Total": "188.6712s"
+  },
+  "Bandwidth": {
+    "Public and evaluation keys": "4.4G",
+    "Packed model weights": "0B",
+    "Encrypted input": "1.5G",
+    "Encrypted results": "128.0M"
+  },
+  "Quality": {
+    "Encrypted model quality": {
+      "eer": 0.07352941176470588,
+      "tar_at_far_1pct": 0.8333333333333334,
+      "tar_at_far_01pct": 0.8333333333333334
+    },
+    "Harness model quality": {
+      "eer": 0.08333333333333337,
+      "tar_at_far_1pct": 0.9166666666666666,
+      "tar_at_far_01pct": 0.9166666666666666
+    },
+    "Comparison to ArcFace baseline": {
+      "eer_gap": -0.009803921568627486,
+      "tar_at_far_1pct_gap": -0.08333333333333326,
+      "tar_at_far_01pct_gap": -0.08333333333333326,
+      "acceptance_metric": "eer_gap_to_arcface",
+      "maximum_eer_gap": 0.15,
+      "passed": true
+    }
+  },
+  "Server Reported": {
+    "Encrypted computation": "19.1471s",
+    "Backend overhead": "5.6289s",
+    "Upload time": "5.116s"
+  }
+}

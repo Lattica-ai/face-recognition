@@ -179,7 +179,9 @@ bash scripts/install_system_deps.sh
 bash scripts/install_python_deps.sh
 source .venv/bin/activate
 python3 harness/run_submission.py 0 --num_runs 3   # the single pair
-python3 harness/run_submission.py 1 --num_runs 3   # 128 pairs; 2 and 3 run 256 and 1,024
+python3 harness/run_submission.py 1 --num_runs 3   # 128 pairs
+python3 harness/run_submission.py 2 --num_runs 3   # 256 pairs
+python3 harness/run_submission.py 3 --num_runs 3   # 1,024 pairs
 ```
 
 Notes on what the harness reports:
